@@ -86,7 +86,8 @@ public final class SystemMonitor implements AutoCloseable {
     private void schedule(int seconds) {
         ScheduledFuture<?> current = task;
         if (current != null) current.cancel(false);
-        task = executor.scheduleAtFixedRate(this::tick, 0, Math.max(1, seconds), TimeUnit.SECONDS);
+        // Con espera fija: a ritmo fijo, tras una suspensión se ejecutarían de golpe todas las lecturas atrasadas
+        task = executor.scheduleWithFixedDelay(this::tick, 0, Math.max(1, seconds), TimeUnit.SECONDS);
     }
 
     private void tick() {
